@@ -14,18 +14,18 @@ The sample page (`src/App.tsx` + `src/showcase/`) renders every component with a
 ## Use as an npm package
 
 ```bash
-npm i my-ui
+npm i @prajwalraopersonal/my-ui
 ```
 
 Peer dependencies: `react`, `react-dom`, `tailwindcss` v4. In your global CSS:
 
 ```css
 @import "tailwindcss";
-@import "my-ui/theme.css";
-@source "../node_modules/my-ui/src/components/ui";
+@import "@prajwalraopersonal/my-ui/theme.css";
+@source "../node_modules/@prajwalraopersonal/my-ui/src/components/ui";
 ```
 
-Import by subpath: `import { Button } from "my-ui/button"`. The published package includes `AGENTS.md` (agent guide) and `docs/COMPONENTS.md` (full component reference).
+Import by subpath: `import { Button } from "@prajwalraopersonal/my-ui/button"`. The published package includes `AGENTS.md` (agent guide) and `docs/COMPONENTS.md` (full component reference).
 
 ## Docs
 

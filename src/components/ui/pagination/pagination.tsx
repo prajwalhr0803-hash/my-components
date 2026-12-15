@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - pagination.css — per-component CSS tokens (imported below)
  * - pagination.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/pagination"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/pagination"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

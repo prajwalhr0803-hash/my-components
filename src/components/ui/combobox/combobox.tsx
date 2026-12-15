@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - combobox.css — per-component CSS tokens (imported below)
  * - combobox.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/combobox"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/combobox"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

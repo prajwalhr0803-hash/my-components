@@ -1,6 +1,6 @@
 /**
  * button barrel export.
- * Import path "my-ui/button" resolves here, so existing imports keep working.
+ * Import path "@prajwalraopersonal/my-ui/button" resolves here, so existing imports keep working.
  * Import from "./button" directly inside this folder when you need one file.
  */
 export * from "./button"

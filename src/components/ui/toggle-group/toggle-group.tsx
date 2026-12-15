@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - toggle-group.css — per-component CSS tokens (imported below)
  * - toggle-group.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/toggle-group"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/toggle-group"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

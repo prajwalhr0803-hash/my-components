@@ -11,7 +11,7 @@ AI agents: read `AGENTS.md` at the repo root first. It has the short rules and a
 ### 1.0 Install from npm (published package)
 
 ```bash
-npm i my-ui
+npm i @prajwalraopersonal/my-ui
 ```
 
 Peer dependencies (your app owns them): `react`, `react-dom`, `tailwindcss` v4. All other runtime libraries install as package dependencies.
@@ -20,8 +20,8 @@ In your global CSS, import the theme and tell Tailwind to scan the package sourc
 
 ```css
 @import "tailwindcss";
-@import "my-ui/theme.css";
-@source "../node_modules/my-ui/src/components/ui";
+@import "@prajwalraopersonal/my-ui/theme.css";
+@source "../node_modules/@prajwalraopersonal/my-ui/src/components/ui";
 ```
 
 Adjust the `@source` path to your project layout. The path is relative to the CSS file that holds the directive.
@@ -29,11 +29,11 @@ Adjust the `@source` path to your project layout. The path is relative to the CS
 Import components by subpath:
 
 ```tsx
-import { Button } from "my-ui/button"
-import { Badge } from "my-ui/badge"
+import { Button } from "@prajwalraopersonal/my-ui/button"
+import { Badge } from "@prajwalraopersonal/my-ui/badge"
 ```
 
-The package root barrel (`import { Button } from "my-ui"`) also works. Prefer subpaths in apps. Subpaths keep builds small.
+The package root barrel (`import { Button } from "@prajwalraopersonal/my-ui"`) also works. Prefer subpaths in apps. Subpaths keep builds small.
 
 AI agents: the installed package carries `AGENTS.md` at its root and `docs/COMPONENTS.md` under `docs/`. Agent instructions live in `AGENTS.md`.
 

@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - direction.css — per-component CSS tokens (imported below)
  * - direction.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/direction"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/direction"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

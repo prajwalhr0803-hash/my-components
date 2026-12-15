@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - separator.css — per-component CSS tokens (imported below)
  * - separator.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/separator"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/separator"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - label.css — per-component CSS tokens (imported below)
  * - label.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/label"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/label"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

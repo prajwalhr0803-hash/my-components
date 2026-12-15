@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - sidebar.css — per-component CSS tokens (imported below)
  * - sidebar.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/sidebar"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/sidebar"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

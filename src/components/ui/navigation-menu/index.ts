@@ -1,6 +1,6 @@
 /**
  * navigation-menu barrel export.
- * Import path "my-ui/navigation-menu" resolves here, so existing imports keep working.
+ * Import path "@prajwalraopersonal/my-ui/navigation-menu" resolves here, so existing imports keep working.
  * Import from "./navigation-menu" directly inside this folder when you need one file.
  */
 export * from "./navigation-menu"

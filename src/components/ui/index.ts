@@ -1,8 +1,8 @@
 /**
  * my-ui root barrel.
  *
- * `import { Button } from "my-ui"` resolves here.
- * Prefer subpath imports (`my-ui/button`) in apps. Subpaths keep
+ * `import { Button } from "@prajwalraopersonal/my-ui"` resolves here.
+ * Prefer subpath imports (`@prajwalraopersonal/my-ui/button`) in apps. Subpaths keep
  * builds small and avoid pulling unused components.
  * Export names are unique across folders (checked at publish time).
  */

@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - avatar.css — per-component CSS tokens (imported below)
  * - avatar.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/avatar"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/avatar"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

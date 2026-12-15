@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - button-group.css — per-component CSS tokens (imported below)
  * - button-group.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "my-ui/button-group"
+ * - index.ts — barrel export; import from "@prajwalraopersonal/my-ui/button-group"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
