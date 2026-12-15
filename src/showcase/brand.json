@@ -1,0 +1,14 @@
+{
+  "name": "Acme Brand",
+  "colors": {
+    "primary": "#9a3412",
+    "primaryForeground": "#fff7ed",
+    "background": "#faf7f2",
+    "foreground": "#292524",
+    "accent": "#ffedd5",
+    "border": "#ecd9c5",
+    "ring": "#ea580c"
+  },
+  "radius": "0.75rem",
+  "font": "'Geist Variable', sans-serif"
+}

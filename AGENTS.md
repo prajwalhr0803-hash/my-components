@@ -12,6 +12,65 @@ This file ships in the npm package. Keep the index table current when components
 - Styling helper: `cn()` from `@/lib/utils`, which re-exports the `cn` package.
 - Tests: Vitest + Testing Library in jsdom. Run `npm test` before you finish.
 - npm package: name `my-ui`, source distribution. Consumers install with `npm i my-ui`, import the theme with `@import "my-ui/theme.css"`, and add `@source "../node_modules/my-ui/src/components/ui"` to their CSS (path relative to their CSS file). Consumers import subpaths (`my-ui/button`). Published component files must not use `@/` alias imports. Use relative imports (`../button/button`, `./use-mobile`). The `@` alias stays valid only inside this repo's showcase and App shell, which are not published.
+- Base colors: neutral (default), slate, stone. Each has light and dark token blocks in `src/index.css`. Apply with `data-theme` on `<html>` or any wrapper. Dark needs the `.dark` class on the same element. Variables cascade, so scoped previews work.
+- Brand theming: `src/showcase/brand.json` (`BrandConfig` in showcase types). Ingestion maps fields to CSS variables on a scope. `colors.primary` is required. Per-component theming: `src/showcase/comp.json` (`CompThemeConfig`). A composition layer validates values, then maps slices to props. Components never read JSON files by themselves.
+
+## STRICT ANTI-SLOP UI & DESIGN CONSTRAINTS (mandatory)
+
+You are strictly prohibited from generating generic AI-slop interfaces. LLMs default to the statistical median of Tailwind templates and SaaS boilerplates. Actively reject the overused colors, fonts, and visual clichés below. Exceptions need an explicit user DESIGN.md or brand specification that names the item.
+
+### Banned typography
+
+Do not use these fonts as primary UI or display typefaces:
+
+- Default sans-serifs: Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Nunito, Source Sans Pro.
+- Generic neo-grotesques and geometric fallbacks: DM Sans, Work Sans, Plus Jakarta Sans, Outfit (without deliberate editorial pairing), system-ui / -apple-system as a lazy fallback for brand or marketing sites.
+- Overused monospace defaults: Fira Code (for non-IDE marketing UIs), Courier New, generic monospace.
+- Cliché editorial and display fonts: Playfair Display (especially paired with Montserrat or Lato), Merriweather, Oswald, Bebas Neue.
+
+Typography rules:
+
+- Never default to Tailwind `font-sans` without explicitly configuring intentional, distinctive font families in the theme config.
+- Pair fonts with deliberate contrast. Example: an expressive serif or humanist grotesque for display headings, plus a crisp readable neo-grotesque or technical sans for UI body copy.
+
+### Banned color palettes and effects
+
+The AI SaaS purple/indigo default is banned:
+
+- Banned hues as primary brand accents: Tailwind indigo-500 (#6366F1), indigo-600 (#4F46E5), violet-600 (#7C3AED), purple-600 (#9333EA), blue-600 (#2563EB).
+- Banned gradients: purple-to-indigo, purple-to-pink, cyan-to-blue, and rainbow or iridescent AI-magic gradients on buttons, borders, or text (`bg-clip-text`).
+
+Generic dark mode and cyberpunk slop is banned:
+
+- Banned backgrounds: Tailwind slate-900 (#0F172A), slate-950 (#020617), gray-900 (#111827), or pure #000000 paired with #FFFFFF text.
+- Banned neon accents: electric cyan (#00FFFF, cyan-400), neon magenta (#FF00FF, fuchsia-500), toxic lime (#00FF00, lime-400), glowing neon drop-shadows (`shadow-indigo-500/50`).
+- Banned glows: radial background blur orbs (`blur-3xl` purple/blue blobs behind hero sections) and frosted glassmorphism (`backdrop-blur-md bg-white/10`) used purely as decoration.
+
+Sterile light mode slop is banned:
+
+- Banned surfaces: pure #FFFFFF backgrounds stacked with `bg-gray-50` (#F9FAFB) or `bg-slate-50` (#F8FAFC) cards and `border-gray-200` (#E5E7EB) outlines without tonal warmth or architectural hierarchy.
+- Banned status badges: pastel pill badges (`bg-indigo-100 text-indigo-800`, `bg-emerald-100 text-emerald-800`) for generic New or AI-Powered tags.
+
+### Banned layout and visual clichés
+
+- No 3-card feature grids. Do not default to a symmetrical 3-column row of rounded cards (`rounded-xl`, `rounded-2xl`) with a pastel icon box, bold title, and two-line description.
+- No sparkles, magic wands, robot heads, or brain icons to signify AI or smart features. This includes Sparkles icons and sparkle emoji in AI contexts.
+- No soft diffuse drop shadows as the default depth cue. Avoid `shadow-lg` and `shadow-xl` on every container. Prefer crisp 1px structural borders, subtle surface value shifts, or intentional hard offset shadows. Overlay elevation keeps `shadow-md` at most in this package.
+
+### Mandatory pre-output self-audit
+
+Before you finalize any UI code, CSS, or design specification, verify all four checks:
+
+1. Font check: Inter, Roboto, Poppins, and Open Sans are completely absent as primary typefaces.
+2. Color check: indigo-*, purple-*, violet-*, and slate-900 are absent as primary brand or surface colors.
+3. Gradient check: all multi-hue purple/blue/pink gradients and blurred background orbs are removed.
+4. Intentionality check: you can state the specific design reference, era, or functional reason for the chosen palette and typeface. If you cannot state it, revise before outputting.
+
+### This package intentional pairing (audit answer)
+
+- Typeface: Fraunces Variable for display headings, Geist Variable for body and UI. Reference: editorial print serifs paired with a technical grotesque. Headings use `--font-heading` in `src/index.css`.
+- Palette: warm neutral paper (`--background` is warm off-white, not pure white) with white cards, 1px warm borders, and near-black warm ink. Reference: print editorial surfaces with architectural hierarchy, not sterile SaaS white-on-gray.
+- Accent discipline: brand demos use clay orange (`#9a3412`), never indigo, violet, purple, or blue-600 primaries.
 
 ## Folder pattern (every component)
 
@@ -180,3 +239,4 @@ jsdom notes:
 - Slider thumb is a hidden range input. Query with `hidden: true`.
 - Calendar: pass `defaultMonth`. `selected` alone does not set the displayed month.
 - Closed overlay content may stay mounted. Assert aria attributes, not absence of text.
+- Responsive checks use real viewport widths. The sample page frames the gallery at 768px (tablet) and 375px (mobile) with iframes (`src/showcase/ResponsiveShowcase.tsx`, embed mode in `src/App.tsx`). Media queries respond to iframe width. A narrow div does not trigger breakpoints. Test layout changes at 375px and 768px in a browser.

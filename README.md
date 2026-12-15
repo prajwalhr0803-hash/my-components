@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The sample page (`src/App.tsx` + `src/showcase/`) renders every component with all variants and customization examples. Use the header toggle for dark mode.
+The sample page (`src/App.tsx` + `src/showcase/`) renders every component with all variants and customization examples. It opens with desktop, tablet (768px), and mobile (375px) frames of the whole gallery. Use the header toggle for dark mode.
 
 ## Use as an npm package
 

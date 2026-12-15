@@ -17,7 +17,7 @@ const data = [
 describe('Chart', () => {
   it('renders the chart container and injects color variables', () => {
     const { container } = render(
-      <ChartContainer config={{ desktop: { label: 'Desktop', color: '#2563eb' } }}>
+      <ChartContainer config={{ desktop: { label: 'Desktop', color: '#9a3412' } }}>
         <BarChart data={data}>
           <Bar dataKey="desktop" fill="var(--color-desktop)" />
         </BarChart>
@@ -26,6 +26,6 @@ describe('Chart', () => {
     const chart = container.querySelector('[data-slot="chart"]')
     expect(chart).not.toBeNull()
     // ChartStyle writes --color-desktop into a <style> tag in the container.
-    expect(chart?.querySelector('style')?.textContent).toContain('--color-desktop: #2563eb')
+    expect(chart?.querySelector('style')?.textContent).toContain('--color-desktop: #9a3412')
   })
 })

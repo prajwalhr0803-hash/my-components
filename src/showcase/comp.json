@@ -1,0 +1,17 @@
+{
+  "button": {
+    "variant": "outline",
+    "size": "lg",
+    "radius": "999px",
+    "className": ""
+  },
+  "badge": {
+    "variant": "secondary"
+  },
+  "card": {
+    "className": "border-primary/50 shadow-md"
+  },
+  "input": {
+    "className": "h-11 border-primary/50"
+  }
+}

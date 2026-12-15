@@ -95,7 +95,7 @@ Components also import the `cn` helper from `src/lib/utils.ts` in some files and
 
 Copy `src/index.css` from this repo into your project. It holds:
 
-- Tailwind v4 imports (`tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`, Geist font).
+- Tailwind v4 imports (`tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`, Geist Variable body font, Fraunces Variable display font).
 - The `dark` custom variant: `@custom-variant dark (&:is(.dark *));`
 - `@theme inline` mapping from token names to CSS variables.
 - Light tokens in `:root` and dark tokens in `.dark`.
@@ -215,9 +215,89 @@ Colors, radius, and fonts live in `src/index.css`. Examples:
 
 Radius scale: `sm` = radius × 0.6, `md` = × 0.8, `lg` = radius, `xl` = × 1.4, `2xl` = × 1.8, `3xl` = × 2.2, `4xl` = × 2.6. Change `--radius` once and every component corner follows.
 
-Fonts: `--font-sans` in `@theme inline` sets the base font. `--font-heading` feeds heading utilities.
+Fonts: `--font-sans` in `@theme inline` sets Geist Variable for body and UI text. `--font-heading` sets Fraunces Variable for display headings. The base layer applies `--font-heading` to `h1` through `h6`. This pairing is intentional. See the anti-slop rules in section 3.3d and `AGENTS.md`.
 
 Charts: series colors from `config` inject `--color-<key>` variables. Token defaults are `--chart-1` to `--chart-5` in `:root` and `.dark`.
+
+### 3.3a Base colors: neutral, slate, stone (light and dark)
+
+Three base colors ship in `src/index.css`. Each has a light block and a dark block.
+
+| Base color | Light selector | Dark selector | Character |
+| --- | --- | --- | --- |
+| neutral | `:root` (default) | `.dark` | Pure gray. Default theme. |
+| slate | `[data-theme="slate"]` | `.dark[data-theme="slate"]` | Cool blue-gray. |
+| stone | `[data-theme="stone"]` | `.dark[data-theme="stone"]` | Warm gray. |
+
+Apply one to the whole page:
+
+```tsx
+document.documentElement.dataset.theme = "slate"
+```
+
+Scope one to a subtree. CSS variables cascade to descendants, so previews work without touching the page theme:
+
+```tsx
+<div data-theme="stone" className="dark">
+  <Button>Dark stone scoped preview</Button>
+</div>
+```
+
+Add a fourth base color: copy one token block pair in `src/index.css`, rename the selectors to your value (for example `[data-theme="ocean"]` and `.dark[data-theme="ocean"]`), and set your token values. Components need no changes.
+
+The sample page Themes section (`src/showcase/ThemeShowcase.tsx`) shows all six combinations (3 colors × light/dark) and applies a color to the whole page.
+
+### 3.3b Brand theming with brand.json
+
+`src/showcase/brand.json` defines brand tokens. The Brand theming section in the sample page ingests it live: edit the JSON, apply, and the preview scope takes the brand values. The rest of the page is unchanged.
+
+Schema (`BrandConfig` in `src/showcase/types.ts`):
+
+| Field | Required | Maps to |
+| --- | --- | --- |
+| `colors.primary` | yes | `--primary` |
+| `colors.primaryForeground` | no | `--primary-foreground` |
+| `colors.background` | no | `--background` |
+| `colors.foreground` | no | `--foreground` |
+| `colors.accent` | no | `--accent` |
+| `colors.border` | no | `--border` |
+| `colors.ring` | no | `--ring` |
+| `name` | no | Display only. No CSS variable. |
+| `radius` | no | `--radius` (whole radius scale follows) |
+| `font` | no | `--font-sans` |
+
+Values are CSS color strings. Hex and oklch both work.
+
+Use it in your app: fetch or import your brand JSON at startup, validate `colors.primary`, then write the variables on a wrapper element (scoped, as in the demo) or on `:root` (global). Invalid JSON or a missing primary keeps the previous theme and surfaces an error. Parse helper: `src/showcase/parseJson.ts` (`parseJsonConfig`).
+
+### 3.3c Per-component theming with comp.json
+
+`src/showcase/comp.json` holds one slice per component. The Per-component theming section ingests it live and maps each slice to props at the usage site.
+
+Schema (`CompThemeConfig` in `src/showcase/types.ts`):
+
+| Slice | Fields | Maps to |
+| --- | --- | --- |
+| `button` | `variant`, `size`, `radius`, `className` | Button props, `borderRadius` style, `className` |
+| `badge` | `variant` | Badge `variant` prop |
+| `card` | `className` | Card `className` |
+| `input` | `className` | Input `className` |
+
+Variant and size values are validated against the allowed lists. An invalid value blocks the whole apply and shows an error. Nothing partially applies.
+
+Honest scope: components do not read comp.json by themselves. Your composition layer reads the config once and passes values down. That is the pattern the demo implements. Add slices for more components the same way (validate, then map to props).
+
+### 3.3d Anti-slop design constraints (mandatory for agents)
+
+This package follows the strict anti-slop rules in `AGENTS.md`. Read that section before you build UI with these components. Summary:
+
+- No banned fonts (Inter, Roboto, Poppins, Open Sans, and the full list in AGENTS.md). This theme pairs Fraunces Variable (display serif) with Geist Variable (body grotesque) on purpose.
+- No indigo, violet, purple, or blue-600 primary accents. No purple/blue/pink gradients. No neon glows, blur orbs, or decorative glassmorphism.
+- No pure-white-on-gray sterile surfaces. The neutral theme uses warm paper with white cards and warm 1px borders.
+- No 3-card feature grids, sparkle or robot AI icons, or `shadow-lg`/`shadow-xl` depth defaults.
+- Run the four-point self-audit in AGENTS.md (font, color, gradient, intentionality) before you ship UI code.
+
+Exceptions need an explicit user DESIGN.md or brand specification.
 
 ### 3.4 Edit the cva variants in the component file
 
@@ -2605,6 +2685,12 @@ No-duplication rules used here:
 - Showcase layout lives once in `src/showcase/Section.tsx` (Section, ComponentBlock, DemoRow).
 - `cn` has one source: `src/lib/utils.ts` re-exports the `cn` package. Most component files import `{ cn }` from `"cn"` directly (upstream shadcn output). New code should import from `@/lib/utils`.
 - Shared parts stay shared: Button variants feed PaginationLink, Calendar day buttons, AttachmentAction, and questionnaire actions through `buttonVariants`. Do not copy their class strings.
+
+Responsive previews (sample page only):
+
+The sample page opens with a Responsive preview section. It frames the whole gallery at three viewport widths: full width (desktop), 768px (tablet), and 375px (mobile). Frames are iframes, so Tailwind breakpoints (`sm:`, `md:`) respond to the frame width. A narrow div cannot do this. Each frame loads the app with `?embed=1&device=mobile|tablet|desktop`. Embed mode renders the same sections without the frames. Scroll inside a frame to browse all components at that width.
+
+To review your own responsive changes, open the sample page at those widths or reuse the iframe pattern with your app URL.
 
 Run tests:
 

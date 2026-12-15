@@ -7,13 +7,15 @@
  */
 import { useState } from "react"
 import {
+  ActivityIcon,
+  BellIcon,
   CheckIcon,
   FileIcon,
   FileTextIcon,
   GlobeIcon,
   ImageIcon,
+  InfoIcon,
   SearchIcon,
-  SparklesIcon,
   TriangleAlertIcon,
 } from "lucide-react"
 
@@ -244,11 +246,11 @@ export function ChatShowcase() {
         <DemoRow label="Variants">
           <div className="flex w-full max-w-md flex-col gap-3">
             <Marker>
-              <MarkerIcon><SparklesIcon /></MarkerIcon>
+              <MarkerIcon><InfoIcon /></MarkerIcon>
               <MarkerContent>Default marker</MarkerContent>
             </Marker>
             <Marker variant="separator">
-              <MarkerIcon><SparklesIcon /></MarkerIcon>
+              <MarkerIcon><BellIcon /></MarkerIcon>
               <MarkerContent>Separator marker</MarkerContent>
             </Marker>
             <Marker variant="border">
@@ -270,7 +272,7 @@ export function ChatShowcase() {
               <TraceDescription>src/App.tsx</TraceDescription>
             </TraceLine>
             <TraceLine status="running">
-              <TraceIcon><SparklesIcon /></TraceIcon>
+              <TraceIcon><ActivityIcon /></TraceIcon>
               <TraceTitle>Running tests</TraceTitle>
             </TraceLine>
             <TraceLine status="pending">

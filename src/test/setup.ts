@@ -54,6 +54,13 @@ if (!Element.prototype.hasPointerCapture) {
 // jsdom lacks scrollIntoView. Command and select use it to keep the active item visible.
 Element.prototype.scrollIntoView = vi.fn()
 
+// jsdom lacks element.getAnimations. Base UI ScrollArea calls it on a
+// timer after mount. Without this mock the timer throws an unhandled
+// error after unmount and the test run exits 1.
+if (typeof Element.prototype.getAnimations !== 'function') {
+  Element.prototype.getAnimations = () => []
+}
+
 // jsdom lacks document.elementFromPoint. input-otp calls it on blur.
 // Without this mock the call throws an unhandled error and the test
 // run exits 1 even when every test passes. Return null: no element

@@ -5,7 +5,7 @@
  */
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { SparklesIcon } from 'lucide-react'
+import { BellIcon } from 'lucide-react'
 
 import { Marker, MarkerContent, MarkerIcon } from './marker'
 
@@ -13,7 +13,7 @@ describe('Marker', () => {
   it('renders separator variant with icon and content', () => {
     render(
       <Marker variant="separator">
-        <MarkerIcon><SparklesIcon /></MarkerIcon>
+        <MarkerIcon><BellIcon /></MarkerIcon>
         <MarkerContent>New messages</MarkerContent>
       </Marker>
     )
