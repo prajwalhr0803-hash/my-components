@@ -1,6 +1,6 @@
 /**
  * item barrel export.
- * Import path "@/components/ui/item" resolves here, so existing imports keep working.
+ * Import path "my-ui/item" resolves here, so existing imports keep working.
  * Import from "./item" directly inside this folder when you need one file.
  */
 export * from "./item"

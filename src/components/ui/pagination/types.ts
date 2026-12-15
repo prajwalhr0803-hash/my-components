@@ -6,7 +6,7 @@
  * the type follows. No prop list is copied here by hand.
  */
 import type { ComponentProps } from "react"
-import type { Button } from "@/components/ui/button"
+import type { Button } from "../button/button"
 
 // PaginationLink renders as an anchor. `isActive` selects the outline
 // variant. `size` comes from Button.

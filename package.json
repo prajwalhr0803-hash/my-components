@@ -1,21 +1,311 @@
 {
   "name": "my-ui",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "63 accessible UI components built on Base UI, Tailwind CSS v4, and TypeScript. Source package: import subpaths such as my-ui/button.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prajwalhr0803-hash/my-components.git"
+  },
+  "homepage": "https://github.com/prajwalhr0803-hash/my-components#readme",
+  "bugs": "https://github.com/prajwalhr0803-hash/my-components/issues",
+  "keywords": [
+    "ui",
+    "components",
+    "react",
+    "base-ui",
+    "tailwindcss",
+    "shadcn",
+    "accessible",
+    "typescript"
+  ],
+  "files": [
+    "src/components/ui",
+    "src/index.css",
+    "AGENTS.md",
+    "docs/COMPONENTS.md",
+    "README.md",
+    "!src/components/ui/**/*.test.tsx"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/components/ui/index.ts",
+      "default": "./src/components/ui/index.ts"
+    },
+    "./accordion": {
+      "types": "./src/components/ui/accordion/index.ts",
+      "default": "./src/components/ui/accordion/index.ts"
+    },
+    "./alert": {
+      "types": "./src/components/ui/alert/index.ts",
+      "default": "./src/components/ui/alert/index.ts"
+    },
+    "./alert-dialog": {
+      "types": "./src/components/ui/alert-dialog/index.ts",
+      "default": "./src/components/ui/alert-dialog/index.ts"
+    },
+    "./aspect-ratio": {
+      "types": "./src/components/ui/aspect-ratio/index.ts",
+      "default": "./src/components/ui/aspect-ratio/index.ts"
+    },
+    "./attachment": {
+      "types": "./src/components/ui/attachment/index.ts",
+      "default": "./src/components/ui/attachment/index.ts"
+    },
+    "./avatar": {
+      "types": "./src/components/ui/avatar/index.ts",
+      "default": "./src/components/ui/avatar/index.ts"
+    },
+    "./badge": {
+      "types": "./src/components/ui/badge/index.ts",
+      "default": "./src/components/ui/badge/index.ts"
+    },
+    "./breadcrumb": {
+      "types": "./src/components/ui/breadcrumb/index.ts",
+      "default": "./src/components/ui/breadcrumb/index.ts"
+    },
+    "./bubble": {
+      "types": "./src/components/ui/bubble/index.ts",
+      "default": "./src/components/ui/bubble/index.ts"
+    },
+    "./button": {
+      "types": "./src/components/ui/button/index.ts",
+      "default": "./src/components/ui/button/index.ts"
+    },
+    "./button-group": {
+      "types": "./src/components/ui/button-group/index.ts",
+      "default": "./src/components/ui/button-group/index.ts"
+    },
+    "./calendar": {
+      "types": "./src/components/ui/calendar/index.ts",
+      "default": "./src/components/ui/calendar/index.ts"
+    },
+    "./card": {
+      "types": "./src/components/ui/card/index.ts",
+      "default": "./src/components/ui/card/index.ts"
+    },
+    "./carousel": {
+      "types": "./src/components/ui/carousel/index.ts",
+      "default": "./src/components/ui/carousel/index.ts"
+    },
+    "./chart": {
+      "types": "./src/components/ui/chart/index.ts",
+      "default": "./src/components/ui/chart/index.ts"
+    },
+    "./checkbox": {
+      "types": "./src/components/ui/checkbox/index.ts",
+      "default": "./src/components/ui/checkbox/index.ts"
+    },
+    "./code-block": {
+      "types": "./src/components/ui/code-block/index.ts",
+      "default": "./src/components/ui/code-block/index.ts"
+    },
+    "./collapsible": {
+      "types": "./src/components/ui/collapsible/index.ts",
+      "default": "./src/components/ui/collapsible/index.ts"
+    },
+    "./combobox": {
+      "types": "./src/components/ui/combobox/index.ts",
+      "default": "./src/components/ui/combobox/index.ts"
+    },
+    "./command": {
+      "types": "./src/components/ui/command/index.ts",
+      "default": "./src/components/ui/command/index.ts"
+    },
+    "./context-menu": {
+      "types": "./src/components/ui/context-menu/index.ts",
+      "default": "./src/components/ui/context-menu/index.ts"
+    },
+    "./dialog": {
+      "types": "./src/components/ui/dialog/index.ts",
+      "default": "./src/components/ui/dialog/index.ts"
+    },
+    "./direction": {
+      "types": "./src/components/ui/direction/index.ts",
+      "default": "./src/components/ui/direction/index.ts"
+    },
+    "./drawer": {
+      "types": "./src/components/ui/drawer/index.ts",
+      "default": "./src/components/ui/drawer/index.ts"
+    },
+    "./dropdown-menu": {
+      "types": "./src/components/ui/dropdown-menu/index.ts",
+      "default": "./src/components/ui/dropdown-menu/index.ts"
+    },
+    "./empty": {
+      "types": "./src/components/ui/empty/index.ts",
+      "default": "./src/components/ui/empty/index.ts"
+    },
+    "./field": {
+      "types": "./src/components/ui/field/index.ts",
+      "default": "./src/components/ui/field/index.ts"
+    },
+    "./hover-card": {
+      "types": "./src/components/ui/hover-card/index.ts",
+      "default": "./src/components/ui/hover-card/index.ts"
+    },
+    "./input": {
+      "types": "./src/components/ui/input/index.ts",
+      "default": "./src/components/ui/input/index.ts"
+    },
+    "./input-group": {
+      "types": "./src/components/ui/input-group/index.ts",
+      "default": "./src/components/ui/input-group/index.ts"
+    },
+    "./input-otp": {
+      "types": "./src/components/ui/input-otp/index.ts",
+      "default": "./src/components/ui/input-otp/index.ts"
+    },
+    "./item": {
+      "types": "./src/components/ui/item/index.ts",
+      "default": "./src/components/ui/item/index.ts"
+    },
+    "./kbd": {
+      "types": "./src/components/ui/kbd/index.ts",
+      "default": "./src/components/ui/kbd/index.ts"
+    },
+    "./label": {
+      "types": "./src/components/ui/label/index.ts",
+      "default": "./src/components/ui/label/index.ts"
+    },
+    "./marker": {
+      "types": "./src/components/ui/marker/index.ts",
+      "default": "./src/components/ui/marker/index.ts"
+    },
+    "./menubar": {
+      "types": "./src/components/ui/menubar/index.ts",
+      "default": "./src/components/ui/menubar/index.ts"
+    },
+    "./message": {
+      "types": "./src/components/ui/message/index.ts",
+      "default": "./src/components/ui/message/index.ts"
+    },
+    "./message-scroller": {
+      "types": "./src/components/ui/message-scroller/index.ts",
+      "default": "./src/components/ui/message-scroller/index.ts"
+    },
+    "./native-select": {
+      "types": "./src/components/ui/native-select/index.ts",
+      "default": "./src/components/ui/native-select/index.ts"
+    },
+    "./navigation-menu": {
+      "types": "./src/components/ui/navigation-menu/index.ts",
+      "default": "./src/components/ui/navigation-menu/index.ts"
+    },
+    "./pagination": {
+      "types": "./src/components/ui/pagination/index.ts",
+      "default": "./src/components/ui/pagination/index.ts"
+    },
+    "./popover": {
+      "types": "./src/components/ui/popover/index.ts",
+      "default": "./src/components/ui/popover/index.ts"
+    },
+    "./progress": {
+      "types": "./src/components/ui/progress/index.ts",
+      "default": "./src/components/ui/progress/index.ts"
+    },
+    "./questionnaire": {
+      "types": "./src/components/ui/questionnaire/index.ts",
+      "default": "./src/components/ui/questionnaire/index.ts"
+    },
+    "./radio-group": {
+      "types": "./src/components/ui/radio-group/index.ts",
+      "default": "./src/components/ui/radio-group/index.ts"
+    },
+    "./resizable": {
+      "types": "./src/components/ui/resizable/index.ts",
+      "default": "./src/components/ui/resizable/index.ts"
+    },
+    "./scroll-area": {
+      "types": "./src/components/ui/scroll-area/index.ts",
+      "default": "./src/components/ui/scroll-area/index.ts"
+    },
+    "./select": {
+      "types": "./src/components/ui/select/index.ts",
+      "default": "./src/components/ui/select/index.ts"
+    },
+    "./separator": {
+      "types": "./src/components/ui/separator/index.ts",
+      "default": "./src/components/ui/separator/index.ts"
+    },
+    "./sheet": {
+      "types": "./src/components/ui/sheet/index.ts",
+      "default": "./src/components/ui/sheet/index.ts"
+    },
+    "./sidebar": {
+      "types": "./src/components/ui/sidebar/index.ts",
+      "default": "./src/components/ui/sidebar/index.ts"
+    },
+    "./skeleton": {
+      "types": "./src/components/ui/skeleton/index.ts",
+      "default": "./src/components/ui/skeleton/index.ts"
+    },
+    "./slider": {
+      "types": "./src/components/ui/slider/index.ts",
+      "default": "./src/components/ui/slider/index.ts"
+    },
+    "./spinner": {
+      "types": "./src/components/ui/spinner/index.ts",
+      "default": "./src/components/ui/spinner/index.ts"
+    },
+    "./switch": {
+      "types": "./src/components/ui/switch/index.ts",
+      "default": "./src/components/ui/switch/index.ts"
+    },
+    "./table": {
+      "types": "./src/components/ui/table/index.ts",
+      "default": "./src/components/ui/table/index.ts"
+    },
+    "./tabs": {
+      "types": "./src/components/ui/tabs/index.ts",
+      "default": "./src/components/ui/tabs/index.ts"
+    },
+    "./textarea": {
+      "types": "./src/components/ui/textarea/index.ts",
+      "default": "./src/components/ui/textarea/index.ts"
+    },
+    "./toast": {
+      "types": "./src/components/ui/toast/index.ts",
+      "default": "./src/components/ui/toast/index.ts"
+    },
+    "./toggle": {
+      "types": "./src/components/ui/toggle/index.ts",
+      "default": "./src/components/ui/toggle/index.ts"
+    },
+    "./toggle-group": {
+      "types": "./src/components/ui/toggle-group/index.ts",
+      "default": "./src/components/ui/toggle-group/index.ts"
+    },
+    "./tooltip": {
+      "types": "./src/components/ui/tooltip/index.ts",
+      "default": "./src/components/ui/tooltip/index.ts"
+    },
+    "./trace": {
+      "types": "./src/components/ui/trace/index.ts",
+      "default": "./src/components/ui/trace/index.ts"
+    },
+    "./theme.css": "./src/index.css",
+    "./AGENTS.md": "./AGENTS.md",
+    "./docs/COMPONENTS.md": "./docs/COMPONENTS.md",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@shadcn/react": "^0.3.1",
-    "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
@@ -23,17 +313,19 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.92.0",
-    "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
-    "react-dom": "^19.3.1",
     "react-resizable-panels": "^4.27.3",
     "recharts": "^3.8.0",
     "shadcn": "^4.24.1",
-    "shiki": "^4.6.1",
-    "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0"
   },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "tailwindcss": "^4.0.0"
+  },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -43,6 +335,10 @@
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
     "oxlint": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

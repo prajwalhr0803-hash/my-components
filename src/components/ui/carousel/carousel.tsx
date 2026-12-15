@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - carousel.css — per-component CSS tokens (imported below)
  * - carousel.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/carousel"
+ * - index.ts — barrel export; import from "my-ui/carousel"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -18,7 +18,7 @@ import * as React from "react"
 import { cn } from "cn"
 import useEmblaCarousel from "embla-carousel-react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import type { CarouselApi, CarouselOptions, CarouselPlugin } from "./types"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 

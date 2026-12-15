@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - field.css — per-component CSS tokens (imported below)
  * - field.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/field"
+ * - index.ts — barrel export; import from "my-ui/field"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -18,8 +18,8 @@ import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+import { Label } from "../label/label"
+import { Separator } from "../separator/separator"
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (

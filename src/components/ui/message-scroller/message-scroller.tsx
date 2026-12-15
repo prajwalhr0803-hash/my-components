@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - message-scroller.css — per-component CSS tokens (imported below)
  * - message-scroller.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/message-scroller"
+ * - index.ts — barrel export; import from "my-ui/message-scroller"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -23,7 +23,7 @@ import {
 } from "@shadcn/react/message-scroller"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import { ArrowDownIcon } from "lucide-react"
 
 function MessageScrollerProvider(

@@ -1,3 +1,10 @@
+/**
+ * useIsMobile hook (used by sidebar).
+ *
+ * Returns true when the viewport is narrower than 768px.
+ * It listens to the matchMedia change event and cleans up on unmount.
+ * Lives in the sidebar folder so the published sidebar is self-contained.
+ */
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768

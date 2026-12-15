@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - pagination.css — per-component CSS tokens (imported below)
  * - pagination.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/pagination"
+ * - index.ts — barrel export; import from "my-ui/pagination"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -17,7 +17,7 @@ import "./pagination.css"
 import * as React from "react"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import type { PaginationLinkProps } from "./types"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 

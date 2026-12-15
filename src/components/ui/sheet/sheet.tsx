@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - sheet.css — per-component CSS tokens (imported below)
  * - sheet.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/sheet"
+ * - index.ts — barrel export; import from "my-ui/sheet"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -18,7 +18,7 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {

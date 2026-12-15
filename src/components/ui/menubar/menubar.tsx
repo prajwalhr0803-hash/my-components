@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - menubar.css — per-component CSS tokens (imported below)
  * - menubar.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/menubar"
+ * - index.ts — barrel export; import from "my-ui/menubar"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -36,7 +36,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "../dropdown-menu/dropdown-menu"
 import { CheckIcon } from "lucide-react"
 
 function Menubar({ className, ...props }: MenubarPrimitive.Props) {

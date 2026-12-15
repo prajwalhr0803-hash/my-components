@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - context-menu.css — per-component CSS tokens (imported below)
  * - context-menu.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/context-menu"
+ * - index.ts — barrel export; import from "my-ui/context-menu"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

@@ -1,6 +1,6 @@
 /**
  * accordion barrel export.
- * Import path "@/components/ui/accordion" resolves here, so existing imports keep working.
+ * Import path "my-ui/accordion" resolves here, so existing imports keep working.
  * Import from "./accordion" directly inside this folder when you need one file.
  */
 export * from "./accordion"

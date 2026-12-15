@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - questionnaire.css — per-component CSS tokens (imported below)
  * - questionnaire.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/questionnaire"
+ * - index.ts — barrel export; import from "my-ui/questionnaire"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -21,7 +21,7 @@ import * as React from "react"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
 import { cn } from "cn"
 
-import { buttonVariants, type Button } from "@/components/ui/button"
+import { buttonVariants, type Button } from "../button/button"
 import { CheckIcon } from "lucide-react"
 
 function Questionnaire({

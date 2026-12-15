@@ -1,6 +1,6 @@
 /**
  * kbd barrel export.
- * Import path "@/components/ui/kbd" resolves here, so existing imports keep working.
+ * Import path "my-ui/kbd" resolves here, so existing imports keep working.
  * Import from "./kbd" directly inside this folder when you need one file.
  */
 export * from "./kbd"

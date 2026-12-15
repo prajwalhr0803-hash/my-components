@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - input-group.css — per-component CSS tokens (imported below)
  * - input-group.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/input-group"
+ * - index.ts — barrel export; import from "my-ui/input-group"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -21,9 +21,9 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { Button } from "../button/button"
+import { Input } from "../input/input"
+import { Textarea } from "../textarea/textarea"
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (

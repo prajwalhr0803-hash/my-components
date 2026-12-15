@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - sidebar.css — per-component CSS tokens (imported below)
  * - sidebar.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/sidebar"
+ * - index.ts — barrel export; import from "my-ui/sidebar"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -20,23 +20,23 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { useIsMobile } from "@/hooks/use-mobile"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
+import { useIsMobile } from "./use-mobile"
+import { Button } from "../button/button"
+import { Input } from "../input/input"
+import { Separator } from "../separator/separator"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet"
-import { Skeleton } from "@/components/ui/skeleton"
+} from "../sheet/sheet"
+import { Skeleton } from "../skeleton/skeleton"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "../tooltip/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"

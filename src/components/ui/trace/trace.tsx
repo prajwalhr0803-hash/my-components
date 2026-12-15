@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - trace.css — per-component CSS tokens (imported below)
  * - trace.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/trace"
+ * - index.ts — barrel export; import from "my-ui/trace"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -21,7 +21,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "../collapsible/collapsible"
 import { ChevronRightIcon } from "lucide-react"
 
 function Trace({ className, ...props }: React.ComponentProps<"div">) {

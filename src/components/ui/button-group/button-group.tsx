@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - button-group.css — per-component CSS tokens (imported below)
  * - button-group.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/button-group"
+ * - index.ts — barrel export; import from "my-ui/button-group"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -19,7 +19,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { Separator } from "@/components/ui/separator"
+import { Separator } from "../separator/separator"
 
 const buttonGroupVariants = cva(
   "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",

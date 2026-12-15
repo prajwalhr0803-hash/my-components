@@ -8,6 +8,37 @@ AI agents: read `AGENTS.md` at the repo root first. It has the short rules and a
 
 ## 1. Quick start in a new project
 
+### 1.0 Install from npm (published package)
+
+```bash
+npm i my-ui
+```
+
+Peer dependencies (your app owns them): `react`, `react-dom`, `tailwindcss` v4. All other runtime libraries install as package dependencies.
+
+In your global CSS, import the theme and tell Tailwind to scan the package source. Tailwind v4 does not scan node_modules by default, so `@source` is required or component classes will be missing.
+
+```css
+@import "tailwindcss";
+@import "my-ui/theme.css";
+@source "../node_modules/my-ui/src/components/ui";
+```
+
+Adjust the `@source` path to your project layout. The path is relative to the CSS file that holds the directive.
+
+Import components by subpath:
+
+```tsx
+import { Button } from "my-ui/button"
+import { Badge } from "my-ui/badge"
+```
+
+The package root barrel (`import { Button } from "my-ui"`) also works. Prefer subpaths in apps. Subpaths keep builds small.
+
+AI agents: the installed package carries `AGENTS.md` at its root and `docs/COMPONENTS.md` under `docs/`. Agent instructions live in `AGENTS.md`.
+
+The rest of this section (1.1 onward) covers setting up a project from source, and the copy-folder install method in 1.5.
+
 ### 1.1 Base packages
 
 ```bash

@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - attachment.css — per-component CSS tokens (imported below)
  * - attachment.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/attachment"
+ * - index.ts — barrel export; import from "my-ui/attachment"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -20,7 +20,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 
 const attachmentVariants = cva(
   "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",

@@ -11,6 +11,7 @@ This file ships in the npm package. Keep the index table current when components
 - Icons: lucide-react. Style: shadcn `base-nova` (`components.json`).
 - Styling helper: `cn()` from `@/lib/utils`, which re-exports the `cn` package.
 - Tests: Vitest + Testing Library in jsdom. Run `npm test` before you finish.
+- npm package: name `my-ui`, source distribution. Consumers install with `npm i my-ui`, import the theme with `@import "my-ui/theme.css"`, and add `@source "../node_modules/my-ui/src/components/ui"` to their CSS (path relative to their CSS file). Consumers import subpaths (`my-ui/button`). Published component files must not use `@/` alias imports. Use relative imports (`../button/button`, `./use-mobile`). The `@` alias stays valid only inside this repo's showcase and App shell, which are not published.
 
 ## Folder pattern (every component)
 

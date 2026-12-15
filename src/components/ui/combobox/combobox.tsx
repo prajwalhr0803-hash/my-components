@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - combobox.css — per-component CSS tokens (imported below)
  * - combobox.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/combobox"
+ * - index.ts — barrel export; import from "my-ui/combobox"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -21,13 +21,13 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group"
+} from "../input-group/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root

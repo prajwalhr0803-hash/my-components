@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - calendar.css — per-component CSS tokens (imported below)
  * - calendar.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/calendar"
+ * - index.ts — barrel export; import from "my-ui/calendar"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -26,7 +26,7 @@ import {
   type Locale,
 } from "react-day-picker"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "../button/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
 function Calendar({

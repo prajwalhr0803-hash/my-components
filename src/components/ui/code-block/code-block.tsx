@@ -9,7 +9,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - code-block.css — per-component CSS tokens (imported below)
  * - code-block.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/code-block"
+ * - index.ts — barrel export; import from "my-ui/code-block"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -21,7 +21,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "../button/button"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 const codeBlockVariants = cva(

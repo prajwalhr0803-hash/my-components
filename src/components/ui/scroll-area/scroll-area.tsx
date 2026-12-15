@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - scroll-area.css — per-component CSS tokens (imported below)
  * - scroll-area.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/scroll-area"
+ * - index.ts — barrel export; import from "my-ui/scroll-area"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables
@@ -15,7 +15,7 @@
  */
 import "./scroll-area.css"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 function ScrollArea({
   className,

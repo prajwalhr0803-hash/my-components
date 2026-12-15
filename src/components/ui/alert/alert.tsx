@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - alert.css — per-component CSS tokens (imported below)
  * - alert.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/alert"
+ * - index.ts — barrel export; import from "my-ui/alert"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

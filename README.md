@@ -11,6 +11,22 @@ npm run dev
 
 The sample page (`src/App.tsx` + `src/showcase/`) renders every component with all variants and customization examples. Use the header toggle for dark mode.
 
+## Use as an npm package
+
+```bash
+npm i my-ui
+```
+
+Peer dependencies: `react`, `react-dom`, `tailwindcss` v4. In your global CSS:
+
+```css
+@import "tailwindcss";
+@import "my-ui/theme.css";
+@source "../node_modules/my-ui/src/components/ui";
+```
+
+Import by subpath: `import { Button } from "my-ui/button"`. The published package includes `AGENTS.md` (agent guide) and `docs/COMPONENTS.md` (full component reference).
+
 ## Docs
 
 - `docs/COMPONENTS.md` — install, usage, variants, and customization for every component.

@@ -1,6 +1,6 @@
 /**
  * empty barrel export.
- * Import path "@/components/ui/empty" resolves here, so existing imports keep working.
+ * Import path "my-ui/empty" resolves here, so existing imports keep working.
  * Import from "./empty" directly inside this folder when you need one file.
  */
 export * from "./empty"

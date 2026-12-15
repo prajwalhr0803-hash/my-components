@@ -7,7 +7,7 @@
  * - types.ts — public prop types, derived from the signatures
  * - table.css — per-component CSS tokens (imported below)
  * - table.test.tsx — unit tests for this component
- * - index.ts — barrel export; import from "@/components/ui/table"
+ * - index.ts — barrel export; import from "my-ui/table"
  *
  * Customize: pass a variant/size prop, or override classes with
  * className (merged last via cn()), or override CSS variables

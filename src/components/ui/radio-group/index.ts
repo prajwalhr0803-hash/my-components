@@ -1,6 +1,6 @@
 /**
  * radio-group barrel export.
- * Import path "@/components/ui/radio-group" resolves here, so existing imports keep working.
+ * Import path "my-ui/radio-group" resolves here, so existing imports keep working.
  * Import from "./radio-group" directly inside this folder when you need one file.
  */
 export * from "./radio-group"
