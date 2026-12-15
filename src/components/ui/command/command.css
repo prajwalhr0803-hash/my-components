@@ -1,0 +1,12 @@
+/* command — per-component styles and customization tokens.
+ *
+ * Visual variants live in the .tsx file (cva + Tailwind classes).
+ * This file is the CSS entry point for this component only.
+ * Override a token below in your app CSS, or set it on a parent:
+ *   [data-slot="command"] { --ui-command-radius: 0.5rem; }
+ * Global theme tokens (:root / .dark) live in src/index.css.
+ */
+[data-slot="command"] {
+  /* {name} customization tokens. */
+  --ui-command-radius: var(--radius-lg);
+}
