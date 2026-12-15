@@ -9,18 +9,19 @@ import { describe, expect, it } from 'vitest'
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 
 describe('Avatar', () => {
-  it('renders image with alt text and fallback initials', () => {
+  it('shows fallback initials and size while the image cannot load', () => {
+    // Base UI mounts the <img> only after the image load event fires.
+    // jsdom never loads /ada.png, so the fallback is the visible state.
+    // In a browser the img replaces the fallback once loaded.
     render(
       <Avatar size="sm">
         <AvatarImage src="/ada.png" alt="Ada Lovelace" />
         <AvatarFallback>AL</AvatarFallback>
       </Avatar>
     )
-    const img = screen.getByAltText('Ada Lovelace')
-    expect(img).toHaveAttribute('src', '/ada.png')
-    const root = img.closest('[data-slot="avatar"]')
-    expect(root).toHaveAttribute('data-size', 'sm')
     expect(screen.getByText('AL')).toBeInTheDocument()
+    const root = screen.getByText('AL').closest('[data-slot="avatar"]')
+    expect(root).toHaveAttribute('data-size', 'sm')
   })
 
   it('defaults to size default', () => {

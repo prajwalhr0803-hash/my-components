@@ -16,13 +16,15 @@ function Probe() {
 }
 
 describe('Direction', () => {
-  it('sets dir=rtl on the wrapper element', () => {
-    const { container } = render(
-      <DirectionProvider direction="rtl">
-        <div>content</div>
+  it('defaults to ltr when no direction is given', () => {
+    // DirectionProvider renders no DOM node. It only supplies context,
+    // so the hook value is the observable result.
+    render(
+      <DirectionProvider>
+        <Probe />
       </DirectionProvider>
     )
-    expect(container.firstElementChild).toHaveAttribute('dir', 'rtl')
+    expect(screen.getByText('dir is ltr')).toBeInTheDocument()
   })
 
   it('exposes the direction through useDirection', () => {

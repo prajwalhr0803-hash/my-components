@@ -32,6 +32,7 @@ describe('Combobox', () => {
     await user.type(input, 'Ap')
     const option = await screen.findByRole('option', { name: 'Apple' })
     await user.click(option)
-    expect(onValueChange).toHaveBeenCalled()
+    // The callback receives the selected value as its first argument.
+    expect(onValueChange).toHaveBeenCalledWith('Apple', expect.anything())
   })
 })

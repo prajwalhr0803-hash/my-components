@@ -36,13 +36,13 @@ describe('Dialog', () => {
         <DialogContent>
           <DialogTitle>Profile</DialogTitle>
           <DialogDescription>Your public profile.</DialogDescription>
-          <DialogClose>Close</DialogClose>
+          <DialogClose>Done closing</DialogClose>
         </DialogContent>
       </Dialog>
     )
     expect(screen.getByText('Profile')).toBeInTheDocument()
     expect(screen.getByText('Your public profile.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Done closing' }))
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything())
   })
 })

@@ -12,7 +12,7 @@ import { ButtonGroup } from './button-group'
 describe('ButtonGroup', () => {
   it('joins buttons in one group', () => {
     render(
-      <ButtonGroup>
+      <ButtonGroup orientation="horizontal">
         <Button>Left</Button>
         <Button>Right</Button>
       </ButtonGroup>

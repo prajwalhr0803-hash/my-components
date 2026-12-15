@@ -54,6 +54,14 @@ if (!Element.prototype.hasPointerCapture) {
 // jsdom lacks scrollIntoView. Command and select use it to keep the active item visible.
 Element.prototype.scrollIntoView = vi.fn()
 
+// jsdom lacks document.elementFromPoint. input-otp calls it on blur.
+// Without this mock the call throws an unhandled error and the test
+// run exits 1 even when every test passes. Return null: no element
+// sits at the caret point in a zero-size layout.
+if (typeof document.elementFromPoint !== 'function') {
+  document.elementFromPoint = () => null
+}
+
 // jsdom lacks these layout APIs. Radix/Base UI overlays read them.
 Object.defineProperty(window, 'getComputedStyle', {
   value: window.getComputedStyle,

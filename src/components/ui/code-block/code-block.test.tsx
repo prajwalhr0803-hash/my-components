@@ -31,7 +31,11 @@ describe('CodeBlock', () => {
   it('copies the value and announces Copied', async () => {
     const user = userEvent.setup()
     const writeText = vi.fn().mockResolvedValue(undefined)
-    Object.assign(navigator, { clipboard: { writeText } })
+    // jsdom exposes navigator.clipboard as a getter only. Redefine it.
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    })
     render(
       <CodeBlock>
         <CodeBlockCopyButton value="hello code" />

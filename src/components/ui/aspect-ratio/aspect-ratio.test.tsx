@@ -17,6 +17,10 @@ describe('AspectRatio', () => {
     )
     const box = screen.getByText('Video').parentElement
     expect(box).toHaveAttribute('data-slot', 'aspect-ratio')
-    expect((box as HTMLElement).style.aspectRatio).toContain('16')
+    // The component stores the ratio in the --ratio CSS custom property.
+    // Tailwind class aspect-(--ratio) consumes it as aspect-ratio.
+    expect((box as HTMLElement).style.getPropertyValue('--ratio')).toBe(
+      String(16 / 9)
+    )
   })
 })
