@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# my-ui
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Tailwind v4 + Base UI component source: scroll motion (`ui/scroll-scene`, `ui/parallax-layers`, `ui/draw-path`), AI chat surfaces (`ui/message`, `ui/bubble`, `ui/marker`, `ui/attachment`, `ui/questionnaire`, `ui/trace`) and the rest of the kit.
 
-Currently, two official plugins are available:
+## Use
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm i @prajwalraopersonal/my-ui
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+This package ships **source**, the way shadcn components are consumed: copy the file you need out of `node_modules/@prajwalraopersonal/my-ui/src/components/ui/` into your project, or import it from a subpath if your bundler compiles TSX from `node_modules`.
+
+Your Tailwind v4 stylesheet needs to scan the package:
+
+```css
+@import "tailwindcss";
+@source "../node_modules/@prajwalraopersonal/my-ui";
+```
+
+Design tokens live in `src/index.css` (`./index.css` from the package).
+
+```tsx
+import { ScrollScene, ScrollSceneStage } from "@prajwalraopersonal/my-ui/ui/scroll-scene"
+```
+
+## Demo
+
+`npm install && npm run dev` runs the example page in this repo.
