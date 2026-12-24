@@ -1,6 +1,6 @@
 {
   "name": "@prajwalraopersonal/my-ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Tailwind v4 + Base UI component source: scroll motion, AI chat surfaces and the rest of the kit.",
   "license": "UNLICENSED",
   "type": "module",
