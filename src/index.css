@@ -61,20 +61,20 @@
 :root {
     /* Cool dossier: neutral off-white ground, blue-black ink, one cobalt
        accent. Same token names as stock shadcn so consumers can override. */
-    --background: #f2f2ed;
-    --foreground: #131519;
+    --background: #ffffff;
+    --foreground: #111318;
     --card: #ffffff;
-    --card-foreground: #131519;
+    --card-foreground: #111318;
     --popover: #ffffff;
-    --popover-foreground: #131519;
-    --primary: #131519;
-    --primary-foreground: #f5f5f2;
-    --secondary: #e5e7e2;
-    --secondary-foreground: #131519;
-    --muted: #ebece7;
-    --muted-foreground: #5d6468;
-    --accent: #e3e6e3;
-    --accent-foreground: #131519;
+    --popover-foreground: #111318;
+    --primary: #111318;
+    --primary-foreground: #ffffff;
+    --secondary: #e9ebef;
+    --secondary-foreground: #111318;
+    --muted: #eef0f3;
+    --muted-foreground: #5b636e;
+    --accent: #e3e7ee;
+    --accent-foreground: #111318;
     --destructive: #c22e12;
     --border: rgb(19 21 25 / 14%);
     --input: rgb(19 21 25 / 24%);
@@ -84,14 +84,14 @@
     --chart-2: #6d84b8;
     --chart-3: #131519;
     --chart-4: #8b9299;
-    --chart-5: #c9a24d;
+    --chart-5: #b9c6e8;
     --radius: 0.5rem;
-    --sidebar: #eceee9;
-    --sidebar-foreground: #131519;
-    --sidebar-primary: #131519;
-    --sidebar-primary-foreground: #f5f5f2;
-    --sidebar-accent: #e0e4e0;
-    --sidebar-accent-foreground: #131519;
+    --sidebar: #f4f5f7;
+    --sidebar-foreground: #111318;
+    --sidebar-primary: #111318;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e3e7ee;
+    --sidebar-accent-foreground: #111318;
     --sidebar-border: rgb(19 21 25 / 14%);
     --sidebar-ring: #2438e0;
 }
@@ -99,36 +99,36 @@
 .dark {
     /* Night sheet: blue-black ground, off-white text, lighter cobalt step. */
     --background: #0e1013;
-    --foreground: #f2f2ed;
+    --foreground: #f4f5f7;
     --card: #171a1f;
-    --card-foreground: #f2f2ed;
+    --card-foreground: #f4f5f7;
     --popover: #171a1f;
-    --popover-foreground: #f2f2ed;
-    --primary: #f2f2ed;
+    --popover-foreground: #f4f5f7;
+    --primary: #f4f5f7;
     --primary-foreground: #131519;
     --secondary: #22262e;
-    --secondary-foreground: #f2f2ed;
+    --secondary-foreground: #f4f5f7;
     --muted: #22262e;
     --muted-foreground: #a6adb5;
     --accent: #282f3a;
-    --accent-foreground: #f2f2ed;
+    --accent-foreground: #f4f5f7;
     --destructive: #ff7a59;
-    --border: rgb(242 242 237 / 16%);
-    --input: rgb(242 242 237 / 26%);
+    --border: rgb(244 245 247 / 16%);
+    --input: rgb(244 245 247 / 26%);
     --ring: #7d8cff;
     --overlay: rgb(0 0 0 / 60%);
     --chart-1: #7d8cff;
     --chart-2: #a6b8e8;
-    --chart-3: #f2f2ed;
+    --chart-3: #f4f5f7;
     --chart-4: #8b939c;
-    --chart-5: #d9b45c;
+    --chart-5: #c3cee8;
     --sidebar: #12151a;
-    --sidebar-foreground: #f2f2ed;
-    --sidebar-primary: #f2f2ed;
+    --sidebar-foreground: #f4f5f7;
+    --sidebar-primary: #f4f5f7;
     --sidebar-primary-foreground: #131519;
     --sidebar-accent: #22262e;
-    --sidebar-accent-foreground: #f2f2ed;
-    --sidebar-border: rgb(242 242 237 / 16%);
+    --sidebar-accent-foreground: #f4f5f7;
+    --sidebar-border: rgb(244 245 247 / 16%);
     --sidebar-ring: #7d8cff;
 }
 
