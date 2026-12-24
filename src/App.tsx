@@ -60,7 +60,7 @@ function App() {
   return (
     <main className="bg-background text-foreground">
       <header className="mx-auto max-w-5xl px-6 py-24">
-        <h1 className="max-w-2xl text-5xl font-semibold tracking-[-0.03em] text-balance">
+        <h1 className="max-w-2xl text-5xl leading-[1.1] font-semibold tracking-[-0.02em] text-balance">
           Every screen is a stack of surfaces.
         </h1>
         <p className="mt-4 max-w-xl text-muted-foreground">
@@ -163,7 +163,7 @@ function App() {
       </ScrollScene>
 
       <section className="mx-auto max-w-5xl px-6 py-40">
-        <p className="max-w-xl text-2xl tracking-[-0.02em] text-balance">
+        <p className="max-w-xl text-2xl tracking-[-0.02em] text-pretty">
           Nothing here runs on a timer. The scrollbar is the clock: the page
           sits still, the menu moves a little, the action moves most, and the
           pointer below only moves when you do.

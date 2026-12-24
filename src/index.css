@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: Georgia, "Times New Roman", serif;
     --font-sans: 'Geist Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -22,6 +22,7 @@
     --color-chart-2: var(--chart-2);
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
+    --color-overlay: var(--overlay);
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
@@ -46,85 +47,106 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    /* Warm soft elevation scale: every shadow-* utility in every component
+       resolves here, so floating surfaces share one tinted material. */
+    --shadow-2xs: 0 1px 2px rgb(36 27 18 / 0.05);
+    --shadow-xs: 0 1px 2px rgb(36 27 18 / 0.06);
+    --shadow-sm: 0 1px 2px rgb(36 27 18 / 0.05), 0 4px 12px -4px rgb(36 27 18 / 0.08);
+    --shadow-md: 0 2px 4px rgb(36 27 18 / 0.06), 0 10px 28px -8px rgb(36 27 18 / 0.16);
+    --shadow-lg: 0 4px 8px rgb(36 27 18 / 0.06), 0 16px 40px -8px rgb(36 27 18 / 0.22);
+    --shadow-xl: 0 8px 16px rgb(36 27 18 / 0.07), 0 24px 56px -12px rgb(36 27 18 / 0.26);
+    --shadow-2xl: 0 16px 32px rgb(36 27 18 / 0.1), 0 32px 72px -12px rgb(36 27 18 / 0.3);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    /* Warm dossier: paper ground, warm ink, one burnt-orange accent.
+       Same token names as stock shadcn so consumers can override wholesale. */
+    --background: #f5f0e4;
+    --foreground: #241b12;
+    --card: #fdfaf2;
+    --card-foreground: #241b12;
+    --popover: #fdfaf2;
+    --popover-foreground: #241b12;
+    --primary: #241b12;
+    --primary-foreground: #f7f3e9;
+    --secondary: #ece3cf;
+    --secondary-foreground: #241b12;
+    --muted: #efe8d7;
+    --muted-foreground: #6f604c;
+    --accent: #e7dcc2;
+    --accent-foreground: #241b12;
+    --destructive: #a3341b;
+    --border: rgb(36 27 18 / 16%);
+    --input: rgb(36 27 18 / 28%);
+    --ring: #a83f09;
+    --overlay: rgb(22 16 9 / 45%);
+    --chart-1: #a83f09;
+    --chart-2: #6f604c;
+    --chart-3: #c3a06d;
+    --chart-4: #8b7d66;
+    --chart-5: #d8cbb1;
+    --radius: 0.5rem;
+    --sidebar: #f1ead9;
+    --sidebar-foreground: #241b12;
+    --sidebar-primary: #241b12;
+    --sidebar-primary-foreground: #f7f3e9;
+    --sidebar-accent: #e7dcc2;
+    --sidebar-accent-foreground: #241b12;
+    --sidebar-border: rgb(36 27 18 / 16%);
+    --sidebar-ring: #a83f09;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    /* Night sheet: warm near-black ground, paper text, lighter accent step. */
+    --background: #161009;
+    --foreground: #f7f3e9;
+    --card: #211710;
+    --card-foreground: #f7f3e9;
+    --popover: #211710;
+    --popover-foreground: #f7f3e9;
+    --primary: #f1e9d8;
+    --primary-foreground: #241b12;
+    --secondary: #2c2013;
+    --secondary-foreground: #f7f3e9;
+    --muted: #2c2013;
+    --muted-foreground: #c9b18a;
+    --accent: #2c2013;
+    --accent-foreground: #f7f3e9;
+    --destructive: #e07a52;
+    --border: rgb(247 243 233 / 16%);
+    --input: rgb(247 243 233 / 26%);
+    --ring: #df7d42;
+    --overlay: rgb(0 0 0 / 60%);
+    --chart-1: #df7d42;
+    --chart-2: #c9b18a;
+    --chart-3: #a8895c;
+    --chart-4: #8b7d66;
+    --chart-5: #5c4a33;
+    --sidebar: #1d1409;
+    --sidebar-foreground: #f7f3e9;
+    --sidebar-primary: #f1e9d8;
+    --sidebar-primary-foreground: #241b12;
+    --sidebar-accent: #2c2013;
+    --sidebar-accent-foreground: #f7f3e9;
+    --sidebar-border: rgb(247 243 233 / 16%);
+    --sidebar-ring: #df7d42;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
     }
   body {
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+    @apply font-sans antialiased;
     }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
 }
