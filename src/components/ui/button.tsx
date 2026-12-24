@@ -63,6 +63,7 @@ function Button({
   }, [])
 
   function spawn(clientX: number, clientY: number, target: HTMLElement) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const rect = target.getBoundingClientRect()
     const size = Math.max(rect.width, rect.height) * 2
     const ripple: Ripple = {
@@ -111,12 +112,23 @@ function Button({
         <span
           key={ripple.id}
           aria-hidden="true"
-          className="button-ripple"
+          ref={(el) => {
+            el?.animate(
+              [
+                { transform: "scale(0)", opacity: 0.25 },
+                { transform: "scale(1)", opacity: 0 },
+              ],
+              { duration: 600, easing: "ease-out", fill: "forwards" }
+            )
+          }}
+          className="pointer-events-none absolute rounded-full"
           style={{
             left: ripple.x,
             top: ripple.y,
             width: ripple.size,
             height: ripple.size,
+            backgroundColor: "currentColor",
+            opacity: 0.25,
           }}
         />
       ))}
